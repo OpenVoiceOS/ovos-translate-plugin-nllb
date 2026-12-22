@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.5a1](https://github.com/OpenVoiceOS/ovos-translate-plugin-nllb/tree/0.0.5a1) (2026-12-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-translate-plugin-nllb/compare/0.0.4a1...0.0.5a1)
+
+**Merged pull requests:**
+
+- fix: accept ovos-plugin-manager 3 [\#22](https://github.com/OpenVoiceOS/ovos-translate-plugin-nllb/pull/22) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.4a1](https://github.com/OpenVoiceOS/ovos-translate-plugin-nllb/tree/0.0.4a1) (2026-10-20)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-translate-plugin-nllb/compare/0.0.3a1...0.0.4a1)
