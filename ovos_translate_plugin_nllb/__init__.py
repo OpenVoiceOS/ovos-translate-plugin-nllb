@@ -375,13 +375,13 @@ class NLLB200Translator(LanguageTranslator):
         src_lang = source
 
         if source not in self.LANG_MAP:
-            lang = mapping.get(source) or mapping.get(source.split("-")[0])
+            lang = mapping.get(source) or mapping.get((source or "").split("-")[0])
             if not lang:
                 raise ValueError(f"Invalid source language: {source}")
             src_lang = lang
 
         if target not in self.LANG_MAP:
-            lang = mapping.get(target) or mapping.get(target.split("-")[0])
+            lang = mapping.get(target) or mapping.get((target or "").split("-")[0])
             if not lang:
                 raise ValueError(f"Invalid target language: {target}")
             tgt_lang = lang
