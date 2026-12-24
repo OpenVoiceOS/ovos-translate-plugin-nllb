@@ -28,7 +28,7 @@ https://pretrained-nmt-models.s3.us-west-004.backblazeb2.com/CTranslate2/nllb/
 
 ## Names that do not load
 
-The code lists two Hugging Face names, but a load with one of them stops with `UnboundLocalError`.
+The code lists two Hugging Face names, but a load with one of them stops with `UnboundLocalError`. [Issue 29](https://github.com/OpenVoiceOS/ovos-translate-plugin-nllb/issues/29) tracks this limit.
 
 | `model` | Hugging Face repository in the code |
 |---|---|

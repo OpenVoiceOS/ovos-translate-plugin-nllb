@@ -63,11 +63,11 @@ Some languages have two NLLB codes. The short tag selects one of them.
 | `knc` | `knc_Latn` | `knc_Arab` |
 | `taq` | `taq_Tfng` | `taq_Latn` |
 
-`zh-CN` and `zh-Hans` also select `zho_Hant`, which is Traditional Chinese. To get Simplified Chinese from Python, give the code `zho_Hans`. No setting changes the choice for a short tag.
+`zh-CN` and `zh-Hans` also select `zho_Hant`, which is Traditional Chinese. To get Simplified Chinese from Python, give the code `zho_Hans`. No setting changes the choice for a short tag. [Issue 26](https://github.com/OpenVoiceOS/ovos-translate-plugin-nllb/issues/26) tracks this limit.
 
 ## Tags that the plugin rejects
 
-The map does not have these common tags. Give the NLLB code in their place.
+The map does not have these common tags. Give the NLLB code in their place. [Issue 27](https://github.com/OpenVoiceOS/ovos-translate-plugin-nllb/issues/27) tracks this limit.
 
 | Tag | NLLB code to give |
 |---|---|
@@ -82,7 +82,7 @@ The map does not have these common tags. Give the NLLB code in their place.
 | `mg` | `plt_Latn` |
 | `fil` | `tgl_Latn` |
 
-The map gives `als_Latn` the tag `gsw`, which is the tag of Swiss German. `als_Latn` is Tosk Albanian, so a `gsw` translation is Albanian.
+The map gives `als_Latn` the tag `gsw`, which is the tag of Swiss German. `als_Latn` is Tosk Albanian, so a `gsw` translation is Albanian. See [issue 28](https://github.com/OpenVoiceOS/ovos-translate-plugin-nllb/issues/28) for this limit and the rejected `sq` tag.
 
 ## Tags from a language detector
 

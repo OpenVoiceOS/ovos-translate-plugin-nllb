@@ -68,7 +68,7 @@ hola mundo
 
 The test `test/unittests/test_lang_translate.py` asserts this result.
 
-Read [Languages](docs/languages.md) before you select a language tag. For example, `zh` selects Traditional Chinese.
+Read [Languages](docs/languages.md) before you select a language tag. For example, `zh` selects Traditional Chinese. [Issue 26](https://github.com/OpenVoiceOS/ovos-translate-plugin-nllb/issues/26) tracks this limit.
 
 ## Documentation
 
