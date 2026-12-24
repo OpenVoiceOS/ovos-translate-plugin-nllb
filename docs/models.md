@@ -35,7 +35,7 @@ The code lists two Hugging Face names, but a load with one of them stops with `U
 | `nllb-200-distilled-1.3B-ct2-int8` | `OpenNMT/nllb-200-distilled-1.3B-ct2-int8` |
 | `nllb-200-3.3B-ct2-int8` | `OpenNMT/nllb-200-3.3B-ct2-int8` |
 
-Any other value that is not a model name or a directory raises `KeyError`. A Hugging Face repository ID and a URL are such values.
+A Hugging Face repository ID or a URL raises `KeyError`.
 
 ## Your own model
 
