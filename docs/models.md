@@ -74,7 +74,7 @@ The plugin does not check the tokenizer file after the download. If SentencePiec
 
 ## Run on a GPU
 
-`cuda` needs an NVIDIA GPU and the CUDA libraries that CTranslate2 requires. The [CTranslate2 install page](https://opennmt.net/CTranslate2/installation.html) lists them. The [NVIDIA CUDA installation guide](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html) shows how to install CUDA on Linux.
+With the CTranslate2 package from PyPI, `cuda` needs an NVIDIA GPU and the CUDA libraries that CTranslate2 requires. The [CTranslate2 install page](https://opennmt.net/CTranslate2/installation.html) lists them. The [NVIDIA CUDA installation guide](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html) shows how to install CUDA on Linux.
 
 ```json
 {

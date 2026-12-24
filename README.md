@@ -46,10 +46,10 @@ Add this section to `~/.config/mycroft/mycroft.conf`, then restart OpenVoiceOS.
 |---|---|---|
 | `model` | `nllb-200_600M_int8` | A model name, or the path of a model directory. |
 | `tokenizer` | `flores200_sacrebleu_tokenizer_spm` | The name of the SentencePiece tokenizer file. |
-| `device` | `cpu` | The CTranslate2 device: `cpu` or `cuda`. |
+| `device` | `cpu` | The CTranslate2 device, for example `cpu`, `cuda` or `auto`. |
 | `beam_size` | `4` | The beam size of the translation search. |
 
-A component that creates its translator with the `ovos-plugin-manager` factory uses this section. The plugin translates only when a component calls it. To translate utterances and replies, add [ovos-bidirectional-translation-plugin](https://github.com/OpenVoiceOS/ovos-bidirectional-translation-plugin).
+A component that creates its translator with the `ovos-plugin-manager` factory uses this section. The plugin translates only when a component calls it. To translate utterances and replies, add [ovos-bidirectional-translation-plugin](https://github.com/OpenVoiceOS/ovos-bidirectional-translation-plugin). It also needs a language detection plugin, which this package does not contain.
 
 ## Example
 

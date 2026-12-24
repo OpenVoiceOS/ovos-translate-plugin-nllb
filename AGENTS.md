@@ -10,7 +10,7 @@ An OpenVoiceOS translation plugin. `NLLB200Translator` runs NLLB-200 models with
 | `ovos_translate_plugin_nllb/version.py` | The version block. The release workflows edit it |
 | `pyproject.toml` | Dependencies and the entry point in `opm.lang.translate` |
 | `test/unittests/test_model_download.py` | Download recovery, with mocks and no network |
-| `test/unittests/test_lang_translate.py` | One translation. It downloads the default model |
+| `test/unittests/test_lang_translate.py` | One sentence, translated with short tags and with regional tags. It downloads the default model |
 | `docs/` | The documentation. `docs/check_examples.py` compares it with the source |
 
 ## Setup and test
@@ -26,13 +26,13 @@ python3 docs/check_examples.py
 
 ## What CI runs
 
-The workflows call the reusable workflows of `OpenVoiceOS/gh-automations` at `dev`.
+The workflows in this table call the reusable workflows of `OpenVoiceOS/gh-automations` at `dev`.
 
 | Workflow file | Check |
 |---|---|
 | `build-tests.yml` | Builds the package, installs it with `test`, runs `pytest test/` |
 | `coverage.yml` | Runs `pytest test/` with coverage of `ovos_translate_plugin_nllb` |
-| `lint.yml` | `ruff check .` (a ruff finding does not fail the job) |
+| `lint.yml` | `ruff check .` (a ruff finding does not fail the job) and `actionlint` on the workflow files (a finding fails the job) |
 | `opm-check.yml` | The plugin manager finds the plugin |
 | `license_check.yml` | Licences of the dependencies, with `sentencepiece` and `tqdm` excluded |
 | `pip_audit.yml` | Known vulnerabilities in the dependencies |
