@@ -2,114 +2,89 @@
 
 # OVOS No Language Left Behind Plugin (CTranslate2)
 
-Language Plugin for [NLLB200](https://ai.facebook.com/research/no-language-left-behind/) language translator.
+<!-- agent-hint
+covers: what the plugin does, the install command, the mycroft.conf section, the config keys, one Python example
+source: ovos_translate_plugin_nllb/__init__.py, pyproject.toml, test/unittests/test_lang_translate.py
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
 
-## Overview
+This [OpenVoiceOS](https://github.com/OpenVoiceOS) plugin translates text between languages with the [NLLB-200](https://ai.facebook.com/research/no-language-left-behind/) models from Meta AI. [CTranslate2](https://github.com/OpenNMT/CTranslate2) runs the model on your computer, so your text does not go to a translation service.
 
-The `NLLB200Translator` is a translation service that uses the NLLB-200 models to translate text between different languages. It integrates with the OVOS framework and utilizes CTranslate2 for fast and efficient translation.
+The plugin does not detect the language of a text. The caller gives the source language and the target language.
 
-## Model Options
+Meta publishes the NLLB-200 weights under CC-BY-NC-4.0, which does not permit commercial use. The plugin code is Apache-2.0.
 
-Below are the available model options for the NLLB-200 Translator:
+## Install
 
-| Model Name                        | Source                                                    | Description                          |
-|-----------------------------------|-----------------------------------------------------------|--------------------------------------|
-| flores200_sacrebleu_tokenizer_spm | CTranslate2                                               | Tokenizer model                      |
-| nllb-200_600M_int8                | CTranslate2                                               | 600M parameter model, int8 quantized |
-| nllb-200_1.2B_int8                | CTranslate2                                               | 1.2B parameter model, int8 quantized |
-| nllb-200_3.3B_int8                | CTranslate2                                               | 3.3B parameter model, int8 quantized |
-| nllb-200-distilled-1.3B-ct2-int8  | HuggingFace Hub: OpenNMT/nllb-200-distilled-1.3B-ct2-int8 | 1.3B distilled model, int8 quantized |
-| nllb-200-3.3B-ct2-int8            | HuggingFace Hub: OpenNMT/nllb-200-3.3B-ct2-int8           | 3.3B model, int8 quantized           |
+```bash
+uv pip install --prerelease=allow ovos-translate-plugin-nllb
+```
 
-## Usage
+Use `--prerelease=allow` because the stable release 0.0.1 requires `ovos-plugin-manager` below 3.0.0. It also keeps a partial file after an interrupted model download.
 
-### OVOS Integration
+Run the command in the environment that runs OpenVoiceOS. The first load downloads the model and the tokenizer, so it needs an internet connection.
 
-The plugin can be used within the OVOS framework to translate utterances or texts on demand. Below is an example configuration for integrating the translator within OVOS.
+## Configuration
 
-#### Configuration
-
-Add the following configuration to one of the configuration files (e.g., `~/.config/mycroft/mycroft.conf`):
+Add this section to `~/.config/mycroft/mycroft.conf`, then restart OpenVoiceOS.
 
 ```json
 {
   "language": {
     "translation_module": "ovos-translate-plugin-nllb",
     "ovos-translate-plugin-nllb": {
-      "model": "nllb-200_600M_int8"
+      "device": "cpu",
+      "beam_size": 4
     }
   }
 }
 ```
 
+| Key | Default | Effect |
+|---|---|---|
+| `model` | `nllb-200_600M_int8` | A model name, or the path of a model directory. |
+| `tokenizer` | `flores200_sacrebleu_tokenizer_spm` | The name of the SentencePiece tokenizer file. |
+| `device` | `cpu` | The CTranslate2 device, for example `cpu`, `cuda` or `auto`. |
+| `beam_size` | `4` | The beam size of the translation search. |
+
+A component that creates its translator with the `ovos-plugin-manager` factory uses this section. The plugin translates only when a component calls it. To translate utterances and replies, add [ovos-bidirectional-translation-plugin](https://github.com/OpenVoiceOS/ovos-bidirectional-translation-plugin). It also needs a language detection plugin, which this package does not contain.
+
 ## Example
 
-Here's an example of how to use the `NLLB200Translator` in a Python script:
+This script uses the default model.
 
 ```python
 from ovos_translate_plugin_nllb import NLLB200Translator
 
-src = "es"
-tgt = "en-us"
-tx = NLLB200Translator(config={"model": "nllb-200_600M_int8"})
-
-utts = ["Hola Mundo"]
-print("Translations:", tx.translate(utts, tgt, src))
-
-utts = "hello world"
-print("Translations:", tx.translate(utts, src, tgt))
+tx = NLLB200Translator()
+print(tx.translate("Hello World", target="es", source="en").lower())
 ```
 
-## Advanced Configuration
-
-### HuggingFace Integration
-
-To use models hosted on the HuggingFace Hub, configure the model parameter with the respective HuggingFace model ID. The `NLLB200Translator` class handles downloading and loading the model from HuggingFace.
-
-### Additional Parameters
-
-- `beam_size`: Configure the beam size used for translation to balance between translation quality and speed.
-- `device`: Specify the device type, either 'cpu' or 'cuda' (for GPU).
-
-Example:
-
-```python
-from ovos_translate_plugin_nllb import NLLB200Translator
-tx = NLLB200Translator(config={
-    "model": "nllb-200_600M_int8",
-    "beam_size": 5,
-    "device": "cuda"
-})
+```text
+hola mundo
 ```
 
+The test `test/unittests/test_lang_translate.py` asserts this result.
 
-## Using CUDA/GPU
+Read [Languages](docs/languages.md) before you select a language tag. For example, `zh` selects Traditional Chinese. [Issue 26](https://github.com/OpenVoiceOS/ovos-translate-plugin-nllb/issues/26) tracks this limit.
 
-To leverage GPU acceleration with CUDA, configure the `NLLB200Translator` to use the `cuda` device. This can significantly speed up the translation process, especially for large batches or longer texts.
+## Documentation
 
-### Prerequisites
+| Page | What you get there |
+|---|---|
+| [Models and settings](docs/models.md) | The model names, the files that the plugin downloads, and the GPU setup. |
+| [Languages](docs/languages.md) | How a language tag selects an NLLB language, and the tags that the plugin rejects. |
+| [Use from Python](docs/python.md) | The class, its methods, the return types and the errors. |
+| [Translation plugins, OVOS technical manual](https://openvoiceos.github.io/beta-technical-manual/translation-plugins/) | The place of this plugin among the OpenVoiceOS translation and detection plugins. |
 
-Ensure you have a CUDA-compatible GPU and the necessary CUDA drivers installed on your system. Refer to the [CUDA Installation Guide](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html) for more details.
+## Related projects
 
-### Example
+- [ovos-translate-server-plugin](https://github.com/OpenVoiceOS/ovos-translate-server-plugin): a translation plugin that calls a remote translate server.
+- [ovos-translate-server](https://github.com/OpenVoiceOS/ovos-translate-server): a server that gives HTTP access to a translation plugin.
+- [ovos-bidirectional-translation-plugin](https://github.com/OpenVoiceOS/ovos-bidirectional-translation-plugin): utterance and dialog transformers that call the configured translator.
 
-Here's a complete example demonstrating how to configure and use the `NLLB200Translator` with CUDA:
+## License
 
-```python
-from ovos_translate_plugin_nllb import NLLB200Translator
-
-if __name__ == "__main__":
-    src = "es"
-    tgt = "en-us"
-    tx = NLLB200Translator(config={
-        "model": "nllb-200-3.3B-int8",
-        "beam_size": 5,
-        "device": "cuda"
-    })
-    
-    utts = ["Hola Mundo"]
-    print("Translations:", tx.translate(utts, tgt, src))
-    
-    utts = "hello world"
-    print("Translations:", tx.translate(utts, src, tgt))
-```
+[Apache License 2.0](LICENSE) for the plugin code.
